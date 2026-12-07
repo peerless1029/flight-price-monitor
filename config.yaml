@@ -1,0 +1,50 @@
+# 广州 ↔ 成都机票价格监控：2027 年元旦
+routes:
+  - from: CAN
+    from_name: 广州
+    to: CTU
+    to_name: 成都
+    dates:
+      - "2027-01-01"
+    alert_threshold: 500
+
+  - from: CTU
+    from_name: 成都双流
+    to: CAN
+    to_name: 广州
+    dates:
+      - "2027-01-05"
+    alert_threshold: 500
+
+platforms:
+  - ctrip
+  - fliggy
+  - qunar
+  - tongcheng
+  - tuniu
+
+schedule:
+  interval_minutes: 90
+  jitter_minutes: 30
+  run_on_start: true
+
+crawler:
+  headless: false
+  timeout_seconds: 45
+  delay_min: 5
+  delay_max: 15
+  debug: true
+  debug_dir: debug
+  user_data_dir: user_data
+
+output:
+  db_path: data/prices.db
+  log_path: logs/monitor.log
+
+notifier:
+  push_drop_min: 30
+  push_rise_min: 50
+  serverchan:
+    enabled: false
+    send_key: ""
+    channel: ""
